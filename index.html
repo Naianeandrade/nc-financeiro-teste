@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com https://apis.google.com; connect-src 'self' https://*.googleapis.com; frame-src https://*.firebaseapp.com https://*.web.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<title>NC Financeiro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f1f4f2;--surf:#fff;--ink:#12201d;--mut:#5d6d69;--line:#d9e1de;--in:#16795a;--out:#b8402c;--acc:#1d3f8f;--accfg:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1715;--surf:#17211e;--ink:#e8f0ed;--mut:#93a49f;--line:#283631;--in:#4cc39a;--out:#f08a74;--acc:#8fa8f0;--accfg:#0f1715;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1715;--surf:#17211e;--ink:#e8f0ed;--mut:#93a49f;--line:#283631;--in:#4cc39a;--out:#f08a74;--acc:#8fa8f0;--accfg:#0f1715;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:84px;font-variant-numeric:tabular-nums}
+main{max-width:640px;margin:0 auto;padding:20px 16px}
+h1,h2,.big{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;margin:0}
+h2{font-size:1.15rem;margin:24px 0 10px}
+.sub{color:var(--mut);font-size:.9rem}
+.hero{padding:8px 0 4px}
+.big{font-size:2.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.pos{color:var(--in)}.neg{color:var(--out)}
+.sec{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:16px;border-top:1px solid var(--line)}
+.stat{padding:12px 0;border-bottom:1px solid var(--line)}
+.stat:nth-child(odd){padding-right:12px;border-right:1px solid var(--line)}
+.stat:nth-child(even){padding-left:16px}
+.stat b{display:block;font-size:1.15rem;font-weight:600}
+.chart{overflow-x:auto}
+.legend{display:flex;gap:16px;font-size:.85rem;color:var(--mut);margin-top:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v{font-weight:600;white-space:nowrap}
+label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+button{font:inherit;cursor:pointer;min-height:44px}
+.btn{background:var(--acc);color:var(--accfg);border:0;border-radius:10px;padding:10px 16px;font-weight:600;width:100%}
+.seg{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
+.seg button,.chip{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:6px 14px;white-space:nowrap;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{font-size:.8rem;padding:2px 10px;min-height:30px}
+.chip.ok{color:var(--in);border-color:var(--in)}
+.x{background:none;border:0;color:var(--mut);font-size:1.3rem;padding:0 6px;min-height:36px}
+.bar{height:8px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.bar i.over{background:var(--out)}
+.empty{color:var(--mut);padding:18px 0;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--surf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-weight:500;padding:14px 4px}
+nav button[aria-current=page]{color:var(--acc);font-weight:600;box-shadow:inset 0 3px 0 var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;margin-top:16px;width:100%}
+/* acrescentado na versão com login */
+.g2>*{min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+.vera{display:flex;align-items:center;gap:10px;padding:7px 0;color:var(--ink);font-size:.95rem;margin:0}
+.vera input{width:20px;height:20px;min-height:0;flex:none}
+.teste{background:#f5b400;color:#1c1c1a;text-align:center;font-weight:600;font-size:.9rem;padding:8px 16px}
+#baixa{display:block;text-align:center;text-decoration:none;margin-top:10px}
+.off b,.off .v{text-decoration:line-through;color:var(--mut)}
+.det{padding:4px 0 12px;border-bottom:1px solid var(--line)}
+.det .chip{margin:0 6px 6px 0}
+.row.tot b,.row.tot .v{font-weight:700}
+[hidden]{display:none!important}
+.topo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.topo span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topo .link{width:auto;margin:0}
+.btn.alt{background:var(--surf);color:var(--ink);border:1px solid var(--line)}
+.btn+.btn{margin-top:10px}
+.cod{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;user-select:all}
+@media (max-width:420px){nav button{font-size:.82rem;padding:14px 2px}}
+</style>
+</head>
+<body>
+<div class="teste" id="faixa" hidden>AMBIENTE DE TESTES · somente dados fictícios</div>
+<main id="app"></main>
+<nav aria-label="Seções" hidden>
+<button data-t="painel">Painel</button>
+<button data-t="lanc">Lançamentos</button>
+<button data-t="cli">Clientes</button>
+<button data-t="orc">Orçamento</button>
+<button data-t="cad" hidden>Cadastros</button>
+</nav>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
